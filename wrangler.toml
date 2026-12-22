@@ -1,0 +1,16 @@
+name = "amigo-invisible"
+main = "cloudflare/worker.mjs"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Opcional: si creás una base D1 (`wrangler d1 create amigo-invisible-db`),
+# descomentá el bloque inferior y pegá tu database_id.
+# Incluso sin D1, el Worker funciona de forma 100% persistente gracias a las
+# cápsulas criptográficas selladas con SERVER_SEAL_SECRET (AES-256-GCM).
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "amigo-invisible-db"
+# database_id = "REEMPLAZAR_CON_TU_DATABASE_ID"

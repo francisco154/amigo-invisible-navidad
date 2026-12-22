@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: amigo-invisible
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DEFAULT_EXPIRATION_DAYS
+        value: "90"
+      - key: SERVER_SEAL_SECRET
+        generateValue: true

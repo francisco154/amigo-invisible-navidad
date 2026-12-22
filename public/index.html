@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amigo Invisible Navidad 🎄 — Sorteo Privado por WhatsApp</title>
+  <meta name="description" content="Organizá tu sorteo de Amigo Invisible de Navidad gratis, sin registros y con anonimato total. Generá un enlace privado por WhatsApp para cada familiar." />
+  <meta name="theme-color" content="#0b291c" />
+  <meta property="og:title" content="Amigo Invisible Navidad 🎄" />
+  <meta property="og:description" content="Un sorteo, un enlace por persona, cero registros y ningún papelito." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-container">
+    <!-- Cabecera Navideña -->
+    <header class="hero">
+      <div class="hero-badge">✦ 100% Gratuito · Sin cuentas · Anonimato absoluto ✦</div>
+
+      <svg class="hero-illustration" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="hGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F7DF9C"/>
+            <stop offset="100%" stop-color="#C59638"/>
+          </linearGradient>
+          <linearGradient id="hTree" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#226B4B"/>
+            <stop offset="100%" stop-color="#113C29"/>
+          </linearGradient>
+          <linearGradient id="hRed" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#AC2730"/>
+            <stop offset="100%" stop-color="#7B1820"/>
+          </linearGradient>
+        </defs>
+        <!-- Estrella -->
+        <polygon points="60,8 64,19 76,19 66,26 70,37 60,30 50,37 54,26 44,19 56,19" fill="url(#hGold)"/>
+        <!-- Árbol estilizado -->
+        <polygon points="60,28 32,64 88,64" fill="url(#hTree)" stroke="url(#hGold)" stroke-width="1.5"/>
+        <polygon points="60,46 24,88 96,88" fill="url(#hTree)" stroke="url(#hGold)" stroke-width="1.5"/>
+        <!-- Regalo al pie -->
+        <rect x="44" y="84" width="32" height="24" rx="4" fill="url(#hRed)" stroke="url(#hGold)" stroke-width="1.2"/>
+        <rect x="57" y="84" width="6" height="24" fill="url(#hGold)"/>
+        <rect x="44" y="93" width="32" height="5" fill="url(#hGold)"/>
+        <!-- Adornos dorados -->
+        <circle cx="52" cy="54" r="3" fill="#F7DF9C"/>
+        <circle cx="70" cy="60" r="2.8" fill="#AC2730" stroke="#F7DF9C" stroke-width="1"/>
+        <circle cx="42" cy="76" r="3" fill="#AC2730" stroke="#F7DF9C" stroke-width="1"/>
+        <circle cx="77" cy="75" r="3" fill="#F7DF9C"/>
+      </svg>
+
+      <h1>Amigo <span>Invisible</span></h1>
+      <p>Armá el sorteo familiar en menos de un minuto y enviá un sobre secreto por WhatsApp a cada participante. Ni siquiera quien organiza puede ver a quién le tocó cada uno.</p>
+
+      <div class="trust-pills">
+        <span class="trust-pill">🔒 Secreto criptográfico</span>
+        <span class="trust-pill">📱 Envío fácil por WhatsApp</span>
+        <span class="trust-pill">🎁 Tarjeta navideña descargable</span>
+      </div>
+    </header>
+
+    <!-- Panel Principal -->
+    <main class="surface-card">
+      <div class="surface-ribbon"></div>
+      <div class="surface-body">
+
+        <!-- VISTA 1: CONFIGURACIÓN DEL SORTEO -->
+        <section id="setupView">
+          <div id="errorAlert" class="alert-box alert-error hidden" role="alert"></div>
+
+          <!-- Paso 1: Datos del sorteo -->
+          <div class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">
+                  <span class="step-number">1</span>
+                  Datos del sorteo
+                </h2>
+                <p class="section-subtitle">Personalizá el nombre del evento y quién envía las invitaciones.</p>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="field">
+                <label for="drawNameInput">Nombre del sorteo</label>
+                <input
+                  type="text"
+                  id="drawNameInput"
+                  maxlength="80"
+                  value="Amigo Invisible Navidad 2026"
+                  placeholder="Ej: Amigo Invisible Familia"
+                />
+              </div>
+
+              <div class="field">
+                <label for="organizerNameInput">Tu nombre <span class="optional">(para el saludo)</span></label>
+                <input
+                  type="text"
+                  id="organizerNameInput"
+                  maxlength="40"
+                  value="Fran"
+                  placeholder="Ej: Fran"
+                />
+              </div>
+
+              <div class="field">
+                <label for="expirationDaysSelect">Vigencia de enlaces</label>
+                <select id="expirationDaysSelect">
+                  <option value="30">30 días</option>
+                  <option value="60" selected>60 días (Recomendado)</option>
+                  <option value="90">90 días</option>
+                  <option value="180">6 meses</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paso 2: Participantes -->
+          <div class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">
+                  <span class="step-number">2</span>
+                  Participantes (<span id="participantCountLabel">4</span>)
+                </h2>
+                <p class="section-subtitle">Agregá los nombres. El teléfono es opcional y solo se usa en tu navegador para abrir el chat directo de WhatsApp (nunca se guarda en servidores).</p>
+              </div>
+            </div>
+
+            <!-- Selector de cantidad rápida -->
+            <div class="quick-count-bar">
+              <span class="quick-count-label">Cantidad de participantes:</span>
+              <div class="quick-count-controls" id="quickCountControls">
+                <button type="button" class="count-chip" data-count="4">4</button>
+                <button type="button" class="count-chip" data-count="6">6</button>
+                <button type="button" class="count-chip" data-count="8">8</button>
+                <button type="button" class="count-chip" data-count="10">10</button>
+                <button type="button" class="count-chip" data-count="12">12</button>
+                <input
+                  type="number"
+                  id="customCountInput"
+                  min="3"
+                  max="100"
+                  value="4"
+                  aria-label="Cantidad exacta de participantes"
+                  style="width: 72px; padding: 5px 8px; font-size: 0.88rem;"
+                />
+              </div>
+            </div>
+
+            <!-- Fila rápida para sumar participante -->
+            <div class="participant-add-row">
+              <input
+                type="text"
+                id="newParticipantName"
+                maxlength="50"
+                placeholder="Nombre (ej: Paula, Mamá, Sebastián...)"
+              />
+              <input
+                type="tel"
+                id="newParticipantPhone"
+                maxlength="24"
+                placeholder="WhatsApp opcional (ej: +54 9 11...)"
+              />
+              <button type="button" id="addParticipantBtn" class="btn btn-green">
+                + Agregar
+              </button>
+            </div>
+
+            <!-- Lista de participantes cargados -->
+            <div id="participantsList" class="participants-list"></div>
+          </div>
+
+          <!-- Paso 3: Exclusiones opcionales -->
+          <div class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">
+                  <span class="step-number">3</span>
+                  Exclusiones <span style="font-size:0.86rem; font-weight:400; color:var(--text-muted); font-family:system-ui, sans-serif;">(Opcional)</span>
+                </h2>
+                <p class="section-subtitle">Ideal para parejas o personas que prefieren no regalarse entre sí este año.</p>
+              </div>
+            </div>
+
+            <div class="exclusion-builder">
+              <select id="exclusionFromSelect" aria-label="Primer participante"></select>
+              <span class="exclusion-connector">⇄ no se regala con ⇄</span>
+              <select id="exclusionToSelect" aria-label="Segundo participante"></select>
+              <button type="button" id="addExclusionBtn" class="btn btn-outline">
+                Agregar regla
+              </button>
+            </div>
+
+            <div id="exclusionsTags" class="exclusions-tags"></div>
+          </div>
+
+          <!-- Aviso de privacidad absoluta y botón generar -->
+          <div class="section-block">
+            <div class="alert-box alert-privacy">
+              <span style="font-size:1.25rem;" aria-hidden="true">🤫</span>
+              <div>
+                <strong>Garantía de Anonimato Total:</strong> Una vez generado el sorteo, el sistema cifra cada sobre con una llave única. Ni vos ni nadie podrá ver la tabla de resultados: solo recibirás el enlace sellado de cada persona para enviárselo por WhatsApp.
+              </div>
+            </div>
+
+            <button type="button" id="generateDrawBtn" class="btn btn-primary btn-large">
+              🎄 Generar sorteo y obtener enlaces secretos
+            </button>
+          </div>
+        </section>
+
+        <!-- VISTA 2: ENLACES GENERADOS PARA WHATSAPP -->
+        <section id="distributionView" class="hidden">
+          <div class="success-banner">
+            <div style="font-size: 2rem;" aria-hidden="true">🎁✨</div>
+            <h2 id="resultDrawTitle">¡Sorteo listo y sellado!</h2>
+            <p>Enviá a cada participante su enlace personal. Las asignaciones están cifradas: nadie puede ver a quién le tocó otra persona, y las vistas previas de WhatsApp no revelan el secreto.</p>
+          </div>
+
+          <div class="section-block">
+            <div class="section-header">
+              <div>
+                <h3 class="section-title">Lista de envío por WhatsApp</h3>
+                <p class="section-subtitle" style="margin-left:0;">Tocá «Enviar por WhatsApp» en cada fila. Se marcarán en verde a medida que los envíes para que no te olvides de nadie.</p>
+              </div>
+            </div>
+
+            <div id="shareList" class="share-list"></div>
+          </div>
+
+          <div class="section-block" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <span class="field-hint">💡 Consejo: si vos también participás, abrí tu propio enlace para descubrir a quién le regalás.</span>
+            <button type="button" id="newDrawBtn" class="btn btn-outline">
+              Crear otro sorteo nuevo
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <q>“Un sorteo, un enlace por persona, cero registros y ningún papelito. Que la tecnología se encargue del sorteo y la familia de disfrutar la Navidad.”</q>
+      <div>Amigo Invisible 🎄 · Privado, gratuito y sin publicidad</div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <!-- Metadatos OpenGraph genéricos y seguros: WhatsApp previsualiza esto SIN conocer ni consumir la asignación -->
+  <title>🎄 ¡Tu Amigo Invisible de Navidad te espera!</title>
+  <meta name="description" content="Abrí este sobre secreto para descubrir a quién te toca regalarle en Navidad. ¡No reveles tu secreto!" />
+  <meta property="og:title" content="🎄 ¡Sobre Secreto de Amigo Invisible!" />
+  <meta property="og:description" content="Entrá para descubrir en privado a quién te toca regalarle esta Navidad. 🎁🤫" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b291c" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-container reveal-wrapper">
+    <header class="hero" style="margin-bottom: 20px;">
+      <div class="hero-badge">✦ Sobre Secreto Personal ✦</div>
+      <h1 style="font-size: clamp(1.6rem, 5vw, 2.2rem);">Amigo <span>Invisible</span></h1>
+    </header>
+
+    <main class="surface-card">
+      <div class="surface-ribbon"></div>
+      <div class="surface-body">
+
+        <!-- PASO 1: SOBRE CERRADO (Anti-previsualización de bots y efecto sorpresa) -->
+        <section id="envelopeStage" class="gift-stage">
+          <svg class="floating-gift" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#B02933"/>
+                <stop offset="100%" stop-color="#7D1922"/>
+              </linearGradient>
+              <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F7DF9C"/>
+                <stop offset="100%" stop-color="#C59638"/>
+              </linearGradient>
+            </defs>
+            <!-- Destellos -->
+            <polygon points="70,8 73,16 81,19 73,22 70,30 67,22 59,19 67,16" fill="url(#gGold)"/>
+            <circle cx="26" cy="36" r="3" fill="#E5BE67"/>
+            <circle cx="114" cy="40" r="2.5" fill="#E5BE67"/>
+            <!-- Caja -->
+            <rect x="26" y="62" width="88" height="62" rx="10" fill="url(#gRed)" stroke="url(#gGold)" stroke-width="2"/>
+            <rect x="20" y="46" width="100" height="20" rx="7" fill="#942029" stroke="url(#gGold)" stroke-width="2"/>
+            <!-- Cintas -->
+            <rect x="62" y="46" width="16" height="78" fill="url(#gGold)"/>
+            <rect x="26" y="85" width="88" height="14" fill="url(#gGold)"/>
+            <!-- Moño -->
+            <path d="M70 46 C48 24, 30 40, 52 47 Z" fill="url(#gGold)"/>
+            <path d="M70 46 C92 24, 110 40, 88 47 Z" fill="url(#gGold)"/>
+          </svg>
+
+          <h2>¡Tenés un sobre navideño!</h2>
+          <p>Asegurate de que nadie esté mirando tu pantalla y tocá el botón para descubrir a quién le regalás.</p>
+
+          <div id="revealErrorBox" class="alert-box alert-error hidden" role="alert" style="text-align:left;"></div>
+
+          <button type="button" id="openEnvelopeBtn" class="btn btn-primary btn-large">
+            🎁 Descubrir mi Amigo Invisible
+          </button>
+        </section>
+
+        <!-- PASO 2: TARJETA NAVIDEÑA PERSONALIZADA -->
+        <section id="cardStage" class="hidden">
+          <article class="holiday-card" aria-live="polite">
+            <div class="holiday-card-inner">
+              <span id="cardDrawLabel" class="holiday-draw-label">Amigo Invisible Navidad</span>
+
+              <!-- Ilustración navideña festiva -->
+              <svg width="84" height="84" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 4px auto 10px; display:block;" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FAE3A4"/>
+                    <stop offset="100%" stop-color="#C59638"/>
+                  </linearGradient>
+                  <linearGradient id="cGreen" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#287A56"/>
+                    <stop offset="100%" stop-color="#144730"/>
+                  </linearGradient>
+                </defs>
+                <polygon points="60,6 64,17 76,17 66,24 70,35 60,28 50,35 54,24 44,17 56,17" fill="url(#cGold)"/>
+                <polygon points="60,26 33,60 87,60" fill="url(#cGreen)" stroke="url(#cGold)" stroke-width="1.6"/>
+                <polygon points="60,44 24,84 96,84" fill="url(#cGreen)" stroke="url(#cGold)" stroke-width="1.6"/>
+                <polygon points="60,62 18,104 102,104" fill="url(#cGreen)" stroke="url(#cGold)" stroke-width="1.6"/>
+                <rect x="53" y="104" width="14" height="10" rx="2" fill="#8C5A2B"/>
+                <circle cx="48" cy="54" r="3.2" fill="#FAE3A4"/>
+                <circle cx="69" cy="70" r="3.5" fill="#B02933" stroke="#FAE3A4" stroke-width="1"/>
+                <circle cx="42" cy="88" r="3.5" fill="#B02933" stroke="#FAE3A4" stroke-width="1"/>
+                <circle cx="77" cy="92" r="3.2" fill="#FAE3A4"/>
+              </svg>
+
+              <h2>¡Tu Amigo Invisible!</h2>
+              <p id="cardGiverGreeting" class="holiday-giver-line">Hola, este año te toca regalarle a:</p>
+
+              <div class="holiday-receiver-box">
+                <span class="holiday-receiver-caption">🎁 Tu regalo es para</span>
+                <strong id="cardReceiverName" class="holiday-receiver-name">—</strong>
+              </div>
+
+              <div class="holiday-secret-badge">
+                🤫 ¡No reveles tu secreto!
+              </div>
+            </div>
+          </article>
+
+          <div class="card-actions">
+            <button type="button" id="downloadCardBtn" class="btn btn-gold btn-large">
+              📥 Descargar mi tarjeta (PNG)
+            </button>
+            <p class="field-hint" style="text-align:center; margin:4px 0 0;">
+              Guardala en la galería de tu teléfono para recordarlo cuando vayas a elegir el regalo. Podés volver a entrar a este mismo enlace cuando quieras.
+            </p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div>🎄 ¡Felices Fiestas! · Amigo Invisible</div>
+    </footer>
+  </div>
+
+  <!-- Canvas oculto de alta resolución (1080x1350) para generar la tarjeta PNG personalizada -->
+  <canvas id="exportCanvas" width="1080" height="1350" class="hidden"></canvas>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/reveal.js"></script>
+</body>
+</html>

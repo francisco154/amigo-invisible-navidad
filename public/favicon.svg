@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f3d28"/>
+      <stop offset="100%" stop-color="#072216"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6d88c"/>
+      <stop offset="100%" stop-color="#c99738"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8242b"/>
+      <stop offset="100%" stop-color="#75151a"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="6" y="6" width="116" height="116" rx="23" fill="none" stroke="url(#gold)" stroke-width="2" opacity="0.5"/>
+  <!-- Estrella superior -->
+  <polygon points="64,14 68,24 79,24 70,30 73,40 64,34 55,40 58,30 49,24 60,24" fill="url(#gold)"/>
+  <!-- Caja de regalo -->
+  <rect x="30" y="58" width="68" height="48" rx="8" fill="url(#red)"/>
+  <rect x="26" y="46" width="76" height="16" rx="6" fill="#921d23" stroke="url(#gold)" stroke-width="1.5"/>
+  <!-- Cinta dorada -->
+  <rect x="57" y="46" width="14" height="60" fill="url(#gold)"/>
+  <rect x="30" y="74" width="68" height="12" fill="url(#gold)"/>
+  <!-- Moño -->
+  <path d="M64 46 C48 30, 34 42, 50 47 Z" fill="url(#gold)"/>
+  <path d="M64 46 C80 30, 94 42, 78 47 Z" fill="url(#gold)"/>
+</svg>
